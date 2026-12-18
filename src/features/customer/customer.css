@@ -1,0 +1,70 @@
+/* Rentel Rexx — customer portal */
+.cx-hero {
+  position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--navy-900); color: var(--ivory);
+  padding: var(--sp-8); display: flex; justify-content: space-between; align-items: flex-end; gap: var(--sp-6); flex-wrap: wrap;
+}
+.cx-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.28; }
+.cx-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(8, 14, 25, 0.92) 30%, rgba(8, 14, 25, 0.45)); }
+.cx-hero > * { position: relative; z-index: 1; }
+.cx-hero h1 { color: var(--ivory); margin: var(--sp-2) 0 var(--sp-2); font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+.cx-hero p { color: #c9cfda; margin: 0; max-width: 520px; }
+.cx-hero .eyebrow { color: var(--gold-400); }
+@media (max-width: 640px) { .cx-hero { padding: var(--sp-6) var(--sp-5); } .cx-hero .btn { width: 100%; } }
+
+/* Trip card */
+.trip-card { display: grid; gap: var(--sp-4); }
+.trip-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-3); flex-wrap: wrap; }
+.trip-when { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; line-height: 1.1; }
+.trip-when small { display: block; font-family: var(--font-sans); font-size: var(--fs-xs); color: var(--muted); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.chauffeur-box { display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-3) var(--sp-4); background: var(--ivory); border: 1px solid var(--line); border-radius: var(--r-md); flex-wrap: wrap; }
+.chauffeur-box .flex-1 { font-size: var(--fs-sm); }
+.chauffeur-box strong { display: block; }
+
+/* Progress stepper (customer + driver) */
+.stepper { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; counter-reset: step; }
+.stepper li { position: relative; padding-top: 30px; text-align: center; font-size: var(--fs-xs); font-weight: 600; color: var(--subtle); padding-inline: 4px; }
+.stepper li::before {
+  content: ''; position: absolute; top: 4px; left: 50%; transform: translateX(-50%); width: 18px; height: 18px; border-radius: 50%;
+  background: var(--white); border: 2px solid var(--line-strong); z-index: 1; box-sizing: border-box;
+}
+.stepper li::after { content: ''; position: absolute; top: 12px; left: calc(-50% + 9px); right: calc(50% + 9px); height: 2px; background: var(--line-strong); }
+.stepper li:first-child::after { display: none; }
+.stepper li.done { color: var(--ink-2); }
+.stepper li.done::before { background: var(--gold-500); border-color: var(--gold-500); }
+.stepper li.done::after, .stepper li.current::after { background: var(--gold-500); }
+.stepper li.current { color: var(--ink); }
+.stepper li.current::before { background: var(--navy-900); border-color: var(--navy-900); box-shadow: 0 0 0 4px var(--gold-100); }
+@media (max-width: 640px) {
+  .stepper { grid-auto-flow: row; grid-auto-columns: auto; gap: 0; }
+  .stepper li { text-align: left; padding: 6px 0 14px 32px; font-size: var(--fs-sm); }
+  .stepper li::before { left: 0; top: 6px; transform: none; }
+  .stepper li::after { left: 8px; right: auto; top: -16px; height: 22px; width: 2px; }
+}
+
+/* Booking list rows (cards) */
+.bk-route { display: grid; gap: 2px; font-size: var(--fs-sm); min-width: 0; }
+.bk-route span { overflow: hidden; text-overflow: ellipsis; }
+.cx-list > li { display: block; }
+.cx-row { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; color: inherit; }
+.cx-row:hover { color: inherit; }
+.cx-date { font-size: var(--fs-xs); color: var(--muted); line-height: 1.3; }
+.cx-date strong { display: block; font-size: var(--fs-sm); color: var(--ink); }
+@media (max-width: 560px) { .cx-row { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } }
+
+/* Rating card */
+.rate-card { border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--sp-4); background: var(--white); display: grid; gap: var(--sp-3); }
+
+/* Conversation */
+.convo { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp-3); }
+.convo li { max-width: 86%; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); font-size: var(--fs-sm); background: var(--ivory); border: 1px solid var(--line); }
+.convo li.mine { margin-left: auto; background: var(--navy-900); color: var(--ivory); border-color: var(--navy-900); }
+.convo li.mine .xs { color: #aab3c4; }
+.convo li.system { max-width: 100%; text-align: center; background: none; border: 0; padding: var(--sp-1); color: var(--muted); font-size: var(--fs-xs); }
+.convo .who { font-weight: 700; font-size: var(--fs-xs); margin-bottom: 2px; }
+@media (max-width: 560px) { .convo li { max-width: 100%; } }
+
+.filter-row { display: flex; gap: var(--sp-3); flex-wrap: wrap; align-items: flex-end; padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--line); }
+.filter-row .field { flex: 1 1 150px; max-width: 220px; }
+.filter-row .input { min-height: 38px; padding-top: 7px; padding-bottom: 7px; font-size: var(--fs-sm); }
+@media (max-width: 560px) { .filter-row { padding: var(--sp-3) var(--sp-4); } .filter-row .field { max-width: none; } }
+.cx-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--sp-4); }
